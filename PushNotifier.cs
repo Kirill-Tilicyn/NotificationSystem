@@ -2,7 +2,7 @@
 
 namespace NotificationSystem
 {
-    public class PushNotifier
+    public class PushNotifier :INotifier
     {
         private string _deviceToken;
 
@@ -16,6 +16,11 @@ namespace NotificationSystem
             {
                 _deviceToken = deviceToken;
             }
+        }
+
+        public void Send(string message)
+        {
+            Console.WriteLine($"Пользователь: {_deviceToken}\nСообщение: {message}");
         }
     }
 }
