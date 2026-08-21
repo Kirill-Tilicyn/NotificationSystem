@@ -2,7 +2,7 @@
 
 namespace NotificationSystem
 {
-    public class EmailNotifier
+    public class EmailNotifier : INotifier
     {
         private string _email;
 
@@ -16,6 +16,11 @@ namespace NotificationSystem
             {
                 _email = email;
             }
+        }
+
+        public void Send(string message)
+        {
+            Console.WriteLine($"Пользователь: {_email}\nСообщение: {message}");
         }
     }
 }
